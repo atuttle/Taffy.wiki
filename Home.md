@@ -16,6 +16,6 @@ First of all, it's designed specifically for building REST web services, and not
 
 Secondly, this isn't your mom's SES URL formatting. Most MVC frameworks take the simple way out and encode `?name=foo` as `/name/foo`. Instead, with Taffy, you define that `/person/{name}` represents a specific person, and when the consumer requests `/person/john-smith`, your **person** lookup method is passed the argument collection: `{ name: "john-smith" }`. **Specifically:** The string "name" is not visible anywhere in the URL.
 
-You _could_ do something similar with another framework and URL rewriting, but defining and maintaining those rewriting rules would be annoying. I wouldn't do it, but you are free to try.
+You _could_ do something similar with another framework and URL rewriting, but defining and maintaining those rewriting rules would be annoying. I wouldn't do it, but you're free to try.
 
 I think that if you give Taffy a try, you'll enjoy its simplicity.
