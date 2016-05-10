@@ -77,8 +77,11 @@ This would be translated to:
         <rewrite>
             <rules>
                 <rule name="api" stopProcessing="true">
-                    <match url="^api/(.*)$" ignoreCase="false" />
-                    <action type="Rewrite" url="api/index.cfm?endpoint=/{R:0}" appendQueryString="true" />
+                  <match url="api/(.+.*)$" ignoreCase="true" />
+                    <conditions>
+                      <add input="{PATH_INFO}" pattern="^.*/index.cfm.*$" negate="true" />
+                    </conditions>
+                  <action type="Rewrite" url="/api/index.cfm?endpoint=/{R:1}" appendQueryString="true" />
                 </rule>
             </rules>
         </rewrite>
@@ -86,6 +89,8 @@ This would be translated to:
     </system.webServer>
 </configuration>
 ```
+
+Note this rule uses a condition to avoid trying to rewrite the destination URL to itself, as Taffy's dashboard uses it.
 
 ### Example 2 - Subdomain
 
