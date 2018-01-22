@@ -5,7 +5,7 @@ Taffy is a free, open-source framework for creating dead-simple REST APIs using 
 Implementing an API using Taffy requires only a couple of CFCs and can be done in just a few lines of code. See the [[Getting Started]] page for a quick example.
 
 There is also an [[Index of API Methods]] that provides a full reference of everything that you can do with Taffy, and everything that Taffy does for you.
-
+d
 ## Why use Taffy instead of another front-controller framework?
 
 **Isn't Taffy just a front-controller ("MVC") framework? Why shouldn't I just use Fusebox / Mach-ii / Model-Glue / etc and some URL rewriting?**
