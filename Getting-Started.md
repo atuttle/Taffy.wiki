@@ -1,6 +1,4 @@
-> This page gives a brief overview of implementing a REST API using Taffy. For an index of available documentation or for a high level explanation of Taffy, see the [[Home]] page. For in-depth documentation on all available methods, see the [[Index of API Methods]].
-
-**Like videos more than reading?** I presented about REST and Taffy, covering the basics of Taffy and a few more advanced examples at the 2011 [cfObjective](http://www.cfobjective.com) conference. [Watch the recording and get my slides here](http://fusiongrokker.com/post/my-cfobjective-2011-slides-notes).
+> This page gives a brief overview of implementing a REST API using Taffy. For an index of available documentation or for a high level explanation of Taffy, see the [[Home]] page. For in-depth explanations see the our [documentation](https://docs.taffy.io).
 
 For the most part, Taffy uses convention over configuration, but there are a few configuration details that can't be pragmatically solved with conventions. In those cases, configuration is kept to a minimum [using metadata](/atuttle/Taffy/wiki/Configuration-via-Metadata) wherever possible.
 
@@ -43,7 +41,7 @@ extends="taffy.core.api"
 
 * In older versions of Taffy, it was _strongly recommended that you **NOT**_ implement the `onApplicationStart`, `onRequestStart`, `onRequest`, or `onError` methods (preferring `applicationStartEvent`, and `requestStartEvent` instead), but as of Taffy 2.0.0 it is now the preferred approach: you should override `onApplicationStart` and call `super.onApplicationStart()`. These methods are all implemented by the framework, so it is required that you call `super.onApplicationStart()` from your `onApplicationStart()` method, if you choose to add one; and the same for `onError` and `onRequestStart`.
 
-The [[Index of API Methods]] lists all methods available in Application.cfc, what they do, and where you can use them.
+The [documentation](https://docs.taffy.io) lists all methods available in Application.cfc, what they do, and where you can use them.
 
 # Step 2: Implement API Resources as CFCs
 
@@ -103,8 +101,8 @@ This resource will respond for `http://example.com/api/people/john-smith`. For a
  * **Tokens** from the component metadata attribute `taffy:uri` (or `taffy_uri`), defined as `{token_name}` (including the curly braces, see example above) will be extracted from the URI and passed by name to the requested method. In addition, all query string parameters (except those defined for framework specific things like debugging and reloading) will also be included in the argument collection sent to the method. <br/><br/>For example: `GET /product/44?color=Blue` will result in the GET method being called on the _**Product** collection_, with the arguments: `{ productId: 44, color: "Blue" }`.<br/><br/>The `productId` parameter is defined by the `taffy:uri` attribute **(set at the component level, not the function level)**, and the `color` parameter is defined as an optional argument to the function, and was provided in the query string. It is not possible to put optional parameters in the URI -- they need to be in the query string.
 
  * The `representationOf` method -- a special method provided by the `taffy.core.resource` parent class -- creates a new object instance capable of serializing your data into the appropriate format. A class capable of serializing as JSON using ColdFusion's native serialization functionality is included with the framework and used by default. You can override the global default representation class by using `variables.framework.representationClass`. See [[Using a Custom Representation Class]] for more details on that.
-   * In some cases, you might not want to return any data and a status code is sufficient (for example, indicating a successful delete). In this case, use [noData()](/atuttle/Taffy/wiki/Index-of-API-Methods) instead of `representationOf()`.<br/><br/>
-   * With either **representationOf** or **noData**, you may optionally chain the [withStatus](/atuttle/Taffy/wiki/Index-of-API-Methods) method to set the HTTP status code, and/or the [withHeaders](/atuttle/Taffy/wiki/Index-of-API-Methods) method to add additional headers to the response. If you do not include `withStatus(...)`, a default status of 200 will be returned. Chaining looks like this: `return noData().withStatus(...).withHeaders(...);` You should familiarize yourself with [[Common API HTTP Status Codes]].
+   * In some cases, you might not want to return any data and a status code is sufficient (for example, indicating a successful delete). In this case, use `noData()` instead of `representationOf()`.<br/><br/>
+   * With either **representationOf** or **noData**, you may optionally chain the `withStatus()` method to set the HTTP status code, and/or the `withHeaders()` method to add additional headers to the response. If you do not include `withStatus(...)`, a default status of 200 will be returned. Chaining looks like this: `return noData().withStatus(...).withHeaders(...);` You should familiarize yourself with [[Common API HTTP Status Codes]].
 
 ## A quick Aside
 
