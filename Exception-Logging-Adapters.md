@@ -28,6 +28,21 @@ variables.framework.exceptionLogAdapterConfig = {
 
 Hopefully the first 3 are completely self explanatory. The last one may bear a tiny bit of explanation. You can choose either "html" or "text". If you choose "html" (the default), then Taffy will include an HTML CFDump of the exception in the email. If you choose "text" (only available on CF8+) then Taffy will include a text-based CFDump. Plain text results in significantly smaller emails, but at the cost of a little bit of readability.
 
+## LogToLog
+
+Adapter Path: taffy.bonus.LogToLog<br/>
+Configuration Options: (structure)
+
+```javascript
+variables.framework.exceptionLogAdapterConfig = {
+	logfile = "taffy"
+};
+```
+
+**logfile:** The name of the log file.
+
+This Adapter logs exceptions to a custom log file in your server log directory. The log file will be created if it doesn't exist.
+
 ## LogToHoth
 
 Adapter Path: taffy.bonus.LogToHoth<br/>
