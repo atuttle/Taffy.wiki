@@ -89,14 +89,15 @@ This resource will respond for `http://example.com/api/people/john-smith`. For a
 
  * Every Resource CFC -- both member and collection types -- extend `taffy.core.resource`.
 
- * Every Resource CFC should implement _at least 1_ of 4 methods. As you may have guessed, these map directly to the HTTP verb used by the API consumer in their request.
-  * **get**
-  * **post**
-  * **put**
-  * **delete**<br/><br/>
+ * Every Resource CFC should implement _at least 1_ of 5 methods. As you may have guessed, these map directly to the HTTP verb used by the API consumer in their request.
+   * **get**
+   * **post**
+   * **put**
+   * **patch**
+   * **delete**<br/><br/>
 
  * If the consumer uses the POST verb, it runs the POST method in the corresponding CFC.
-   * Since the POST, PUT, and DELETE methods are not implemented in the example above, usage of each of the corresponding verbs against the example resource will be refused, with HTTP status code `405 Not Allowed`.<br/><br/>
+   * Since the POST, PUT, PATCH, and DELETE methods are not implemented in the example above, usage of each of the corresponding verbs against the example resource will be refused, with HTTP status code `405 Not Allowed`.<br/><br/>
 
  * **Tokens** from the component metadata attribute `taffy:uri` (or `taffy_uri`), defined as `{token_name}` (including the curly braces, see example above) will be extracted from the URI and passed by name to the requested method. In addition, all query string parameters (except those defined for framework specific things like debugging and reloading) will also be included in the argument collection sent to the method. <br/><br/>For example: `GET /product/44?color=Blue` will result in the GET method being called on the _**Product** collection_, with the arguments: `{ productId: 44, color: "Blue" }`.<br/><br/>The `productId` parameter is defined by the `taffy:uri` attribute **(set at the component level, not the function level)**, and the `color` parameter is defined as an optional argument to the function, and was provided in the query string. It is not possible to put optional parameters in the URI -- they need to be in the query string.
 
