@@ -17,7 +17,7 @@ Instead of using Taffy's built in bean factory, we'll create some Taffy resource
 
 Let's start with our Taffy Resource:
 
-```cfs
+```js
 component extends="taffy.core.resource" taffy_uri="/photos" {
 
 	public function setPhotoService(photoService){
@@ -49,7 +49,7 @@ It doesn't matter what's in the `photoService` service. All that you need to kno
 
 Lastly, of course, we need to run ColdSpring in our Taffy API and tell Taffy about it. Here's Application.cfc:
 
-```cfs
+```js
 component extends="taffy.core.api" {
 
 	variables.framework = {};
